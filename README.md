@@ -44,7 +44,7 @@ An orbit represents a semantic collection of feeds organized by content type:
 
 ```bash
 # Copy environment template
-cp .env.development .env
+cp .env.example .env
 
 # Edit .env with your configuration
 # The defaults should work for local development

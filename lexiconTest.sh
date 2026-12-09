@@ -2,7 +2,7 @@
 
 BASE_URL="http://localhost:3100/xrpc"
 HANDLE="test.localhost"
-PASSWORD="password123"
+PASSWORD="${ORBITS_TEST_PASSWORD:?set ORBITS_TEST_PASSWORD to the local test account password}"
 
 echo "Testing PDS server at $BASE_URL..."
 
