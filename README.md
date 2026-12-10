@@ -216,6 +216,25 @@ Once running, your PDS will have:
 3. Set up your environment variables
 4. Run `./deploy.sh`
 
+#### Updating a server that was cloned before the env files were untracked
+
+`.env.development`, `.env.production` and `.env.save` are no longer tracked. On a server whose
+working directory is a clone made before that change, `git pull` deletes those files from the
+working directory (or refuses to pull if they were edited there). Back them up first and put them
+back afterwards; once restored they are ignored by git:
+
+```bash
+cd /opt/orbits-pds
+install -d -m 700 ~/env-backup
+cp -p .env* ~/env-backup/
+git pull --ff-only
+cp -p ~/env-backup/.env.production .env.production
+chmod 600 .env .env.production
+```
+
+Every secret that was ever in those three files remains in this repository's public history and
+must be treated as exposed: rotate it, and keep the new value only on the server.
+
 ### Docker
 
 ```bash

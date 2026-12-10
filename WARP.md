@@ -10,7 +10,7 @@ Common commands (pwsh/Windows and cross-platform)
   - pwsh: npm install
 - Environment setup
   - Copy a template and adjust values as needed
-    - pwsh: Copy-Item .env.development .env
+    - pwsh: Copy-Item .env.example .env   (the only tracked template; filled-in env files are never committed)
     - See .env.example for required values, especially: DATABASE_URL, PDS_HOSTNAME, JWT_SECRET, ADMIN_PASSWORD; optional PORT (defaults to 3100).
 - Development server
   - npm run dev
